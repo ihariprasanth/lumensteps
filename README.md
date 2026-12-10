@@ -2,7 +2,7 @@
 
 An accessible, source-grounded learning workbench. Students paste notes, state a goal and choose a short session. The app retrieves relevant passages, builds cited learning steps, checks source provenance, supports recall practice and adds a later review when requested.
 
-Built by Hariprasanth T with OpenAI Codex assistance, 9–10 December 2026. The same project is disclosed in submissions to ConstructEd 2026, Hack4Service: AcessHack and AGENTRA 2K26. This is a new project, not a renamed previous submission.
+Built by Hariprasanth T, 9–10 December 2026. The same project is disclosed in submissions to ConstructEd 2026, Hack4Service: AcessHack and AGENTRA 2K26. This is a new project, not a renamed previous submission.
 
 ## Run
 

@@ -21,7 +21,7 @@ W,H=1200,675
 pdf=PDFOUT/'LumenSteps - Project Presentation.pdf'
 c=canvas.Canvas(str(pdf),pagesize=(W,H))
 c.setTitle('LumenSteps - Project Presentation')
-c.setAuthor('Hariprasanth T; OpenAI Codex assisted')
+c.setAuthor('Hariprasanth T')
 
 def text(x,y,value,size=22,color=NAVY,bold=False,width=1050):
     c.setFont('UIBold' if bold else 'UI',size);c.setFillColor(color)
@@ -41,7 +41,7 @@ def page(title,eyebrow):
     text(55,625,eyebrow.upper(),14,TEAL,True)
     text(55,575,title,36,NAVY,True)
     c.setStrokeColor(HexColor('#d1dce3'));c.line(55,42,W-55,42)
-    text(55,23,'LumenSteps | Hariprasanth T | Built 9-10 Dec 2026 with OpenAI Codex assistance',12,MUTED)
+    text(55,23,'LumenSteps | Hariprasanth T | Built 9-10 Dec 2026',12,MUTED)
 
 def image(name,x,y,width,height):
     im=Image.open(ART/name).convert('RGB')
@@ -103,7 +103,7 @@ for label,url in links:
     y=text(55,y,url,20,width=1080)
     c.linkURL(url,(55,y+8,W-55,y+43),relative=0,thickness=0);y-=16
 text(55,245,'Owner: Hariprasanth T | Team 404 | Solo entry',23,NAVY,True,width=1080)
-text(55,200,'OpenAI Codex assisted design, implementation, tests, documentation and demo preparation. Code and original HTTP sample were created for this project on 9-10 Dec 2026.',20,width=1060)
+text(55,200,'Code and original HTTP sample were created for this project on 9-10 Dec 2026. See the submitted tools disclosure for development resources.',20,width=1060)
 text(55,120,'Same-project entries are disclosed across all three events. App code: MIT. MiniLM/Transformers.js: Apache-2.0. Fonts: SIL Open Font License.',18,MUTED,width=1060)
 c.showPage();c.save()
 assert len(PdfReader(pdf).pages)==6
@@ -112,7 +112,7 @@ shutil.copy2(pdf,DIST/'lumensteps-project.pdf')
 font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',26)
 small=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',17)
 clips=[
- ('hero.jpg','LumenSteps turns notes into a manageable, source-grounded learning path. Built by Hariprasanth T with OpenAI Codex assistance.',18),
+ ('hero.jpg','LumenSteps turns notes into a manageable, source-grounded learning path. Built by Hariprasanth T.',18),
  ('focus.jpg','Start with original sample notes or your own text. The planner selects cited passages for a short session. Focus mode hides introductory content.',20),
  ('ai-trace.jpg','This real browser run loaded MiniLM locally. Semantic retrieval ranked passage S3 at cosine similarity 0.637. The trace explains retrieval, planning and exact-source verification.',22),
  ('recall.jpg','Recall practice checks source-term coverage. Here the explanation covers the terms. This is a review prompt, not a grade or a claim that the answer is factually correct.',20),
@@ -144,6 +144,8 @@ with zipfile.ZipFile(ART/'lumensteps-source.zip','w',zipfile.ZIP_DEFLATED) as z:
     for folder in ['dist','tests','scripts']:
         for file in sorted((ROOT/folder).rglob('*')):
             if file.is_file():z.write(file,file.relative_to(ROOT))
+    if (ART/'judge-tools-disclosure.txt').exists():
+        z.write(ART/'judge-tools-disclosure.txt','JUDGE_TOOLS_DISCLOSURE.txt')
     for name in ['README.md','LICENSE','.gitignore']:
         z.write(ROOT/name,name)
 print('PDF: '+str(pdf))
