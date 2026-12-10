@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {chunkSource,cosine,lexicalRank,planSteps,checkRecall,validatePlan,renderTextMarkdown} from '../dist/core.mjs';
+const source='DNS resolves a domain name to an IP address. A browser uses the address to contact a server.\n\nHTTPS encrypts traffic using TLS. The browser checks a certificate to help verify server identity.';
+test('passages keep stable citations and plain text',()=>{const c=chunkSource(source);assert.equal(c.length,2);assert.equal(c[0].id,'S1');assert.ok(c[0].text.startsWith('DNS'));assert.equal(chunkSource('<script>alert(1)</script> '+source)[0].text.startsWith('<script>'),true);});
+test('invalid source bounds rejected',()=>{assert.throws(()=>chunkSource('short'),/80/);assert.throws(()=>chunkSource('x'.repeat(18001)),/18,000/);});
+test('lexical retriever ranks relevant evidence first',()=>{assert.equal(lexicalRank(chunkSource(source),'HTTPS certificate')[0].id,'S2');});
+test('cosine similarity handles identical, orthogonal and zero vectors',()=>{assert.equal(cosine([1,0],[1,0]),1);assert.equal(cosine([1,0],[0,1]),0);assert.equal(cosine([0,0],[1,2]),0);assert.throws(()=>cosine([1],[1,2]));});
+test('budget controls step count and excerpts pass provenance verification',()=>{const c=chunkSource(source),p=planSteps(c,3,'Keyword');assert.equal(p.length,1);assert.equal(validatePlan(p,c),true);p[0].evidence='invented';assert.equal(validatePlan(p,c),false);});
+test('recall reports missing terms without fabricating grades',()=>{assert.deepEqual(checkRecall('DNS resolves domains',['dns','address']).missing,['address']);assert.equal(checkRecall('nothing',[]).coverage,0);});
+test('export includes source citation and explicit limitation',()=>{const p=planSteps(chunkSource(source),9,'Keyword');const md=renderTextMarkdown(p,'Understand DNS');assert.match(md,/\[S1\]/);assert.match(md,/not factual correctness/);});
