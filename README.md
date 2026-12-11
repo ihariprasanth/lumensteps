@@ -38,3 +38,7 @@ MiniLM is a retriever, not a generative tutor. Other agents are deterministic to
 - Sample educational notes: original text for this project.
 
 MIT licensed project code. See LICENSE. See the in-app project guide for usage and disclosure.
+
+## Published demo
+
+[Watch the public project demo](https://www.youtube.com/watch?v=ApoJcnM_BCQ). Published and verified on 11 December 2026. The in-app guide also includes this demo.
